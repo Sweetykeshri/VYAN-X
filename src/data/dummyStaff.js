@@ -1,0 +1,12 @@
+export const dummyStaff = [
+  { id: 'STF-001', name: 'Master Jin-Ho Kim', email: 'jk@vyanx.com', phone: '+1 212-555-0200', role: 'Head Coach', branch: 'Downtown HQ', status: 'Active', joinDate: '2020-01-15', avatar: null, permissions: ['athletes', 'classes', 'reports'] },
+  { id: 'STF-002', name: 'James Park', email: 'jp@vyanx.com', phone: '+1 212-555-0201', role: 'Branch Manager', branch: 'Downtown HQ', status: 'Active', joinDate: '2020-03-01', avatar: null, permissions: ['athletes', 'classes', 'billing', 'reports', 'staff'] },
+  { id: 'STF-003', name: 'Linda Chen', email: 'lc@vyanx.com', phone: '+1 718-555-0202', role: 'Branch Manager', branch: 'North Campus', status: 'Active', joinDate: '2021-06-01', avatar: null, permissions: ['athletes', 'classes', 'billing', 'reports', 'staff'] },
+  { id: 'STF-004', name: 'Coach Min-Jun Park', email: 'mp@vyanx.com', phone: '+1 718-555-0203', role: 'Coach', branch: 'North Campus', status: 'Active', joinDate: '2021-09-15', avatar: null, permissions: ['athletes', 'classes'] },
+  { id: 'STF-005', name: 'Coach Ji-Young Lee', email: 'jyl@vyanx.com', phone: '+1 201-555-0204', role: 'Coach', branch: 'Westside Branch', status: 'Active', joinDate: '2022-01-10', avatar: null, permissions: ['athletes', 'classes'] },
+  { id: 'STF-006', name: 'Coach Van Nguyen', email: 'vn@vyanx.com', phone: '+1 718-555-0205', role: 'Coach', branch: 'South Training Center', status: 'Active', joinDate: '2022-04-01', avatar: null, permissions: ['athletes', 'classes'] },
+  { id: 'STF-007', name: 'Rachel Torres', email: 'rt@vyanx.com', phone: '+1 212-555-0206', role: 'Finance Staff', branch: 'Downtown HQ', status: 'Active', joinDate: '2021-02-20', avatar: null, permissions: ['billing', 'reports'] },
+  { id: 'STF-008', name: 'David Osei', email: 'do@vyanx.com', phone: '+1 212-555-0207', role: 'Reception Staff', branch: 'Downtown HQ', status: 'Active', joinDate: '2022-07-01', avatar: null, permissions: ['athletes', 'classes'] },
+  { id: 'STF-009', name: 'Admin User', email: 'admin@vyanx.com', phone: '+1 212-555-0208', role: 'Admin', branch: 'All', status: 'Active', joinDate: '2019-11-01', avatar: null, permissions: ['all'] },
+  { id: 'STF-010', name: 'Carlos Mendes', email: 'cm@vyanx.com', phone: '+1 201-555-0209', role: 'Branch Manager', branch: 'Westside Branch', status: 'Active', joinDate: '2021-11-15', avatar: null, permissions: ['athletes', 'classes', 'billing', 'reports', 'staff'] },
+];
