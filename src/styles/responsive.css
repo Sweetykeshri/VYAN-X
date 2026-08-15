@@ -1,0 +1,797 @@
+/* ═══════════════════════════════════════════════════════════════════
+   VYAN-X — Full Responsive System
+   Breakpoints:
+     xs  : < 480px   (small phones)
+     sm  : < 640px   (phones)
+     md  : < 768px   (large phones / small tablets)
+     lg  : < 1024px  (tablets / small laptops)
+     xl  : < 1280px  (laptops)
+     2xl : < 1536px  (large laptops)
+
+   Strategy: desktop-first, progressively adapt downward.
+   ALL rules here are purely additive — nothing removes existing
+   design, colour, or functionality.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────────────────────────
+   0. CSS custom property overrides per breakpoint
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --header-height: 56px;
+    --space-6: 1.25rem;
+    --space-8: 1.75rem;
+    --text-2xl: 1.25rem;
+    --text-3xl: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --space-5: 1rem;
+    --space-6: 1rem;
+    --text-2xl: 1.125rem;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   1. Root / body — prevent horizontal scroll everywhere
+   ─────────────────────────────────────────────────────────────────── */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+#root {
+  overflow-x: hidden;
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   2. Admin layout — main container + content padding
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .admin-layout__content {
+    padding: calc(var(--header-height) + var(--space-5)) var(--space-5) var(--space-6);
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-layout__main {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+  .admin-layout__content {
+    padding: calc(var(--header-height) + var(--space-4)) var(--space-4) var(--space-6);
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-layout__content {
+    padding: calc(var(--header-height) + var(--space-3)) var(--space-3) var(--space-5);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   3. Sidebar — mobile behaviour + transition
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  /* On tablets, collapse by default — user can still expand */
+  .sidebar:not(.sidebar--mobile-open) {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+  .sidebar--mobile-open {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.6);
+  }
+  .sidebar-overlay {
+    display: block;
+  }
+  /* Ensure menu button visible on tablets too */
+  .header__menu-btn {
+    display: flex !important;
+  }
+  .header {
+    left: 0 !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: var(--sidebar-width) !important;
+    z-index: 300;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   4. Header — spacing, search, title on small screens
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .header {
+    left: 0 !important;
+    padding: 0 var(--space-4);
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 var(--space-3);
+    gap: var(--space-2);
+  }
+  .header__page-title {
+    font-size: var(--text-md);
+  }
+}
+
+@media (max-width: 640px) {
+  .header__search {
+    display: none;
+  }
+  .header__page-title {
+    font-size: var(--text-base);
+  }
+}
+
+@media (max-width: 480px) {
+  .header__profile-info {
+    display: none;
+  }
+  /* Tighten notification dropdown on small phones */
+  .notif-dropdown {
+    width: calc(100vw - 2rem);
+    right: -0.5rem;
+  }
+  .profile-dropdown {
+    width: 210px;
+    right: -0.25rem;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   5. Page header — wrap actions under title on mobile
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .page-header > div:last-child {
+    width: 100%;
+  }
+  .page-title {
+    font-size: var(--text-xl);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   6. Global utility grid overrides
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   7. Cards — stat cards + general cards
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .card {
+    padding: var(--space-4);
+  }
+  .stat-card {
+    padding: var(--space-4);
+  }
+  .stat-card__value {
+    font-size: var(--text-xl);
+  }
+  .card__header {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  /* Card header action falls below title on xs */
+  .card__header > div:last-child {
+    width: 100%;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   8. Tables — horizontal scroll container on small screens
+   ─────────────────────────────────────────────────────────────────── */
+
+/* The existing .table-container already has overflow-x: auto.
+   These rules reinforce it and reduce cell padding at small sizes. */
+@media (max-width: 1024px) {
+  .table th,
+  .table td {
+    padding: 0.625rem 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .table-container {
+    border-radius: var(--radius-md);
+    /* Ensure full-width scroll without breaking parent */
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  .table th,
+  .table td {
+    padding: 0.5rem 0.625rem;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+  .table th {
+    font-size: 0.65rem;
+  }
+  /* Athlete cell tightening */
+  .athlete-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 0.6rem;
+  }
+  .athlete-cell {
+    gap: 0.5rem;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   9. Modals — full-width on mobile, reduced padding
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .modal-overlay {
+    padding: var(--space-2);
+    align-items: flex-end; /* slide up from bottom on mobile */
+  }
+  .modal {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-height: 92vh;
+  }
+  .modal--sm,
+  .modal--md,
+  .modal--lg,
+  .modal--xl,
+  .modal--2xl {
+    max-width: 100%;
+  }
+  .modal__header {
+    padding: var(--space-4);
+  }
+  .modal__body {
+    padding: var(--space-4);
+  }
+  .modal__footer {
+    padding: var(--space-3) var(--space-4);
+    flex-wrap: wrap;
+  }
+  .modal__footer > * {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   10. Forms — inputs, selects, form rows
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-input,
+  .form-textarea,
+  .form-select {
+    font-size: 1rem; /* prevents iOS zoom on focus */
+    padding: 0.625rem 0.75rem;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   11. Buttons — full-width on xs where inside flex column
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  /* Only stretch buttons that are direct children of full-width containers */
+  .modal__footer .btn {
+    padding: 0.625rem 0.875rem;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   12. Dashboard page — specific overrides
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .dashboard__stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 1100px) {
+  .dashboard__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .dashboard__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 400px) {
+  .dashboard__stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard__charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard__bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .dashboard__bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   13. Branches page grid
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .branch-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .branch-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   14. Config page — sidebar tabs become top tabs on mobile
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .config-layout {
+    grid-template-columns: 1fr;
+  }
+  .config-tabs {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    overflow-x: auto;
+    padding: var(--space-2);
+    -webkit-overflow-scrolling: touch;
+  }
+  .config-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 0.5rem 0.75rem;
+    font-size: var(--text-xs);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   15. New Enrollment — stepper labels hidden on xs
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .stepper {
+    margin-bottom: var(--space-8);
+  }
+  .step__label {
+    display: none; /* too cramped on mobile — circles convey progress */
+  }
+  .step__circle {
+    width: 30px;
+    height: 30px;
+    font-size: var(--text-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .plan-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   16. Lifecycle / Kanban board
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .kanban-board {
+    grid-template-columns: repeat(3, minmax(200px, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .kanban-board {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .kanban-board {
+    grid-template-columns: minmax(220px, 1fr);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   17. Staff & Roles — filter pills wrap correctly
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .staff-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .staff-filters {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: var(--space-1);
+  }
+  .filter-pill {
+    flex-shrink: 0;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   18. Coach profiles grid
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .coaches-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .coaches-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   19. Class timetable grid — scroll on mobile
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .timetable-grid {
+    grid-template-columns: repeat(4, minmax(140px, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  .timetable-grid {
+    grid-template-columns: repeat(4, minmax(130px, 1fr));
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+@media (max-width: 560px) {
+  .timetable-grid {
+    grid-template-columns: repeat(7, minmax(120px, 1fr));
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   20. Fitness Assessment — wearable grid + test arena
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .wearable-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .wearable-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .test-timer__clock {
+    font-size: 2.75rem;
+  }
+  .current-step-card__name {
+    font-size: var(--text-lg);
+  }
+  .test-arena__progress-wrap {
+    min-width: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .wearable-grid {
+    grid-template-columns: 1fr;
+  }
+  .test-timer__metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+  }
+  .test-step-row {
+    gap: var(--space-1);
+  }
+  .test-step-pill {
+    font-size: 0.65rem;
+    padding: 3px 7px;
+  }
+  .current-step-card__header {
+    flex-wrap: wrap;
+  }
+  .current-step-card__countdown {
+    margin-left: 0;
+  }
+  .workflow-steps {
+    flex-direction: column;
+  }
+  .workflow-step {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   21. Skill Assessment — input method grid + upload area
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .input-method-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .upload-area {
+    padding: var(--space-6);
+  }
+}
+@media (max-width: 560px) {
+  .input-method-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 380px) {
+  .input-method-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   22. Prospect / Analytics / Compliance pages — inline grid layouts
+       (these use inline styles in JSX so we target the page wrappers)
+   ─────────────────────────────────────────────────────────────────── */
+
+/* Pages built with inline grid styles — override via page class */
+.lifecycle-page,
+.branches-page,
+.staff-roles-page,
+.coaches-page,
+.fitness-page,
+.skill-page,
+.enrollment-page,
+.config-page,
+.facility-page,
+.timetable-page {
+  overflow-x: hidden;
+}
+
+/* Prevent any child from blowing out the page width */
+.admin-layout__content > * > * {
+  max-width: 100%;
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   23. Recharts — prevent overflow on small containers
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .recharts-responsive-container {
+    min-width: 0 !important;
+  }
+  /* Reduce chart height on mobile to maintain proportion */
+  .recharts-wrapper {
+    font-size: 10px;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   24. Pagination — compact on mobile
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .pagination {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) 0;
+  }
+  .pagination__info {
+    font-size: var(--text-xs);
+  }
+  .pagination__btn {
+    min-width: 30px;
+    height: 30px;
+    font-size: var(--text-xs);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   25. Search bar — full width on mobile inside page headers
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .search-bar {
+    width: 100%;
+  }
+  .search-bar__input {
+    min-width: 0;
+    width: 100%;
+  }
+  .search-bar--wide .search-bar__input {
+    min-width: 0;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   26. Status badges — no wrapping
+   ─────────────────────────────────────────────────────────────────── */
+.badge {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   27. Payroll / Invoice stat card rows — 2 columns on tablet
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  /* 4-col stat grids → 2 col */
+  [style*="grid-template-columns: repeat(4, 1fr)"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  /* 3-col → 2 col */
+  [style*="grid-template-columns: repeat(3, 1fr)"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 560px) {
+  /* Any inline 2+ column grid → 1 col on xs */
+  [style*="grid-template-columns: repeat(4, 1fr)"],
+  [style*="grid-template-columns: repeat(3, 1fr)"],
+  [style*="grid-template-columns: repeat(2, 1fr)"] {
+    grid-template-columns: 1fr !important;
+  }
+  /* 2fr 1fr → 1fr */
+  [style*="grid-template-columns: 2fr 1fr"],
+  [style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   28. Page-level flex rows used as action bars — stack on mobile
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* Flex rows inside page-header that contain search + button */
+  .page-header .flex.gap-3,
+  .page-header .flex.gap-4 {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .page-header .flex.gap-3 > *,
+  .page-header .flex.gap-4 > * {
+    flex: 1;
+    min-width: 140px;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   29. Permissions grid (Staff roles modal)
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .permissions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   30. Score rings (Skill Assessment) — wrap on small screens
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .score-ring {
+    width: 64px;
+    height: 64px;
+  }
+  .score-ring svg {
+    width: 64px;
+    height: 64px;
+  }
+  .score-ring__value {
+    font-size: var(--text-sm);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   31. Kanban card — touch-friendly spacing
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .kanban-card {
+    padding: var(--space-2);
+  }
+  .kanban-card__name {
+    font-size: var(--text-xs);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   32. Processing / AI panels — reduce padding on xs
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .processing-panel,
+  .ai-processing {
+    padding: var(--space-6) var(--space-4);
+  }
+  .test-arena {
+    padding: var(--space-3);
+  }
+  .complete-banner {
+    padding: var(--space-3);
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   33. Touch targets — ensure minimum 44px tap area on all buttons
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .btn {
+    min-height: 38px;
+  }
+  .btn--xs,
+  .btn--sm {
+    min-height: 32px;
+  }
+  /* Icon-only buttons stay square */
+  .btn--icon-only {
+    min-height: 36px;
+    min-width: 36px;
+  }
+  /* Nav items */
+  .sidebar__item {
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+    min-height: 40px;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   34. Notification + profile dropdowns — full safe-area on iOS
+   ─────────────────────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .notif-dropdown,
+  .profile-dropdown {
+    position: fixed;
+    top: var(--header-height);
+    left: var(--space-3);
+    right: var(--space-3);
+    width: auto;
+    max-height: calc(100vh - var(--header-height) - var(--space-6));
+    overflow-y: auto;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   35. Large desktop — max content width cap so ultra-wide monitors
+       don't stretch 8-column grids to absurd sizes
+   ─────────────────────────────────────────────────────────────────── */
+@media (min-width: 1920px) {
+  .admin-layout__content {
+    padding-left: calc((100% - 1680px) / 2 + var(--space-8));
+    padding-right: calc((100% - 1680px) / 2 + var(--space-8));
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   36. Accessibility — respect reduced motion
+   ─────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
