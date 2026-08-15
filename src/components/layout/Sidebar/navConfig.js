@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, GitBranch, Users, Settings, UserPlus, Kanban, BookUser,
   FileText, CreditCard, Bell, Calendar, Building2, UserCog, DollarSign,
-  Cpu, ClipboardList, RefreshCw, Eye, BarChart3, Flag, Send,
+  Cpu, ClipboardList, RefreshCw, Eye, BarChart3, Send,
   Layers, Megaphone, GitMerge, TrendingUp, PieChart, ShieldCheck, HeartPulse, Award,
   Activity, Video
 } from 'lucide-react';
@@ -71,7 +71,6 @@ export const navGroups = [
     items: [
       { label: 'Opponent Overview', path: '/admin/prospect-ledger/opponents', icon: Eye },
       { label: 'Competitive Landscape', path: '/admin/prospect-ledger/landscape', icon: BarChart3 },
-      { label: 'Recruitment Flags', path: '/admin/prospect-ledger/recruitment', icon: Flag },
       { label: 'Outreach', path: '/admin/prospect-ledger/outreach', icon: Send },
     ],
   },

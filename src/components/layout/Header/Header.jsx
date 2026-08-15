@@ -10,7 +10,6 @@ const notifications = [
   { id: 2, text: 'Device VX-BAND-004 is offline (low battery)', time: '22 min ago', route: '/admin/inventory/devices' },
   { id: 3, text: 'Aisha Okonkwo payment reminder sent', time: '1 hr ago', route: '/admin/billing/invoices' },
   { id: 4, text: 'Coach certification expiring in 30 days', time: '3 hrs ago', route: '/admin/compliance/waivers-certs' },
-  { id: 5, text: 'New recruitment flag: Yosef Ben-David', time: 'Today', route: '/admin/prospect-ledger/recruitment' },
 ];
 
 const PAGE_TITLES = {
@@ -33,7 +32,6 @@ const PAGE_TITLES = {
   '/admin/inventory/auto-reassignment': 'Auto-Reassignment',
   '/admin/prospect-ledger/opponents': 'Opponent Overview',
   '/admin/prospect-ledger/landscape': 'Competitive Landscape',
-  '/admin/prospect-ledger/recruitment': 'Recruitment Flags',
   '/admin/prospect-ledger/outreach': 'Prospect Outreach',
   '/admin/marketing/sequences': 'Marketing Sequences',
   '/admin/marketing/prospect-outreach': 'Prospect Outreach',

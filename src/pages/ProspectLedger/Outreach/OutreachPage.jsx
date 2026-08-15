@@ -4,9 +4,15 @@ import { Card, CardHeader } from '../../../components/common/Card/Card';
 import Button from '../../../components/common/Button/Button';
 import StatusBadge from '../../../components/common/StatusBadge/StatusBadge';
 import Modal from '../../../components/common/Modal/Modal';
-import { dummyRecruitmentFlags } from '../../../data/dummyProspects';
 import { formatDate, getInitials } from '../../../utils/formatters';
 import { useToast } from '../../../components/common/Toast/Toast';
+
+/* Outreach pipeline data — formerly sourced from dummyRecruitmentFlags */
+const OUTREACH_PROSPECTS = [
+  { id: 'REC-001', opponent: 'Jin-Soo Kwon',    currentAcademy: 'Dragon Fire TKD',  coach: 'Master Kim', reason: 'Exceptional technique, high medal record. Strong U18 fighter.', dateFlagged: '2026-07-15', priority: 'High',   outreachStatus: 'Outreach' },
+  { id: 'REC-002', opponent: 'Abdul Rahman',     currentAcademy: 'Gulf Warriors',     coach: 'Master Kim', reason: 'Dominant power kicks. Looking to relocate to NY area.',         dateFlagged: '2026-08-01', priority: 'High',   outreachStatus: 'Reviewed' },
+  { id: 'REC-003', opponent: 'Yosef Ben-David',  currentAcademy: 'Tel Aviv Fighters', coach: 'Master Kim', reason: 'Versatile athlete, expressed interest at tournament.',           dateFlagged: '2026-08-05', priority: 'Medium', outreachStatus: 'Flagged' },
+];
 
 const PIPELINE_STAGES = [
   { key: 'Flagged',   label: 'Flagged',   color: 'var(--text-muted)' },
@@ -19,7 +25,7 @@ const PIPELINE_STAGES = [
 
 const OutreachPage = () => {
   const toast = useToast();
-  const [prospects, setProspects] = useState(dummyRecruitmentFlags);
+  const [prospects, setProspects] = useState(OUTREACH_PROSPECTS);
   const [viewProspect, setViewProspect] = useState(null);
 
   const advance = (id) => {

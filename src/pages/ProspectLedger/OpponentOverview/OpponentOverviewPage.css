@@ -1,0 +1,436 @@
+/* ══════════════════════════════════════════════════════
+   Opponent Analysis Page
+   ══════════════════════════════════════════════════════ */
+
+.opp-page {
+  width: 100%;
+  animation: fadeIn 0.2s ease forwards;
+}
+
+/* ── Top action bar ── */
+.opp-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* ── Filters row ── */
+.opp-filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+@media (max-width: 1024px) { .opp-filters { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px)  { .opp-filters { grid-template-columns: 1fr; } }
+
+.opp-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.opp-filter-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Summary stat strip ── */
+.opp-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+@media (max-width: 1200px) { .opp-stats-strip { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px)  { .opp-stats-strip { grid-template-columns: repeat(2, 1fr); } }
+
+.stat-strip-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  transition: all var(--transition-base);
+}
+.stat-strip-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-highlight);
+}
+.stat-strip-card__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+.stat-strip-card__body { min-width: 0; }
+.stat-strip-card__value {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.stat-strip-card__label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.stat-strip-card__sub {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* ── Main analysis grid ── */
+.opp-analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+@media (max-width: 1280px) { .opp-analysis-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px)  { .opp-analysis-grid { grid-template-columns: 1fr; } }
+
+/* ── Bar list (strengths / weaknesses) ── */
+.bar-list { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.bar-item { }
+.bar-item__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.bar-item__name {
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.bar-item__pct {
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.bar-item__track {
+  height: 6px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.bar-item__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.6s ease;
+}
+
+/* ── Attack zone donut ── */
+.attack-zone-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+.attack-zone-donut {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  flex-shrink: 0;
+}
+.attack-zone-donut svg {
+  transform: rotate(-90deg);
+}
+.attack-zone-donut__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.attack-zone-donut__pct {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.attack-zone-donut__zone-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.attack-zone-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+.attack-zone-legend__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+}
+.attack-zone-legend__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.attack-zone-legend__name {
+  flex: 1;
+  margin-left: var(--space-2);
+  color: var(--text-secondary);
+}
+.attack-zone-legend__pct {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ── Techniques table ── */
+.techniques-table { width: 100%; }
+.techniques-table th {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0 0 var(--space-2) 0;
+  border-bottom: 1px solid var(--border-primary);
+}
+.techniques-table td {
+  padding: var(--space-2) 0;
+  font-size: var(--text-xs);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+.techniques-table tr:last-child td { border-bottom: none; }
+.technique-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+.technique-cross {
+  color: var(--red-primary);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+/* ── Bottom grid ── */
+.opp-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-4);
+}
+@media (max-width: 1100px) { .opp-bottom-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px)  { .opp-bottom-grid { grid-template-columns: 1fr; } }
+
+/* ── Recent matches table ── */
+.matches-table { width: 100%; }
+.matches-table th {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0 var(--space-2) var(--space-2) 0;
+  border-bottom: 1px solid var(--border-primary);
+  white-space: nowrap;
+}
+.matches-table td {
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  font-size: var(--text-xs);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+.matches-table tr:last-child td { border-bottom: none; }
+.match-date { color: var(--red-primary); font-weight: 600; white-space: nowrap; }
+.match-opponent { color: var(--text-primary); font-weight: 500; }
+.match-result--win  { color: var(--success); font-weight: 700; }
+.match-result--loss { color: var(--red-primary); font-weight: 700; }
+.match-score { color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
+.match-tournament { color: var(--text-muted); white-space: nowrap; }
+
+/* ── Athlete profile card ── */
+.athlete-profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.athlete-profile__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-primary);
+}
+.athlete-profile__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--red-subtle);
+  border: 2px solid var(--red-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: var(--text-md);
+  color: var(--red-primary);
+  flex-shrink: 0;
+}
+.athlete-profile__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-md);
+  color: var(--text-primary);
+}
+.athlete-profile__sub {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+.athlete-profile__tag {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid var(--success-border);
+  margin-left: var(--space-2);
+}
+.athlete-profile__stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+.athlete-profile__stat-item {}
+.athlete-profile__stat-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.athlete-profile__stat-val {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+.athlete-profile__achievements { display: flex; flex-direction: column; gap: var(--space-2); }
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+.achievement-medal {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  flex-shrink: 0;
+}
+.achievement-medal--gold   { background: rgba(234,179,8,0.18);  color: #eab308; }
+.achievement-medal--silver { background: rgba(148,163,184,0.18);color: #94a3b8; }
+.achievement-medal--bronze { background: rgba(180,83,9,0.18);   color: #b45309; }
+
+/* ── Performance trend ── */
+.perf-trend-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+.perf-trend-legend {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+.perf-trend-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+.perf-trend-legend__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Insights / recommendations ── */
+.opp-insights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+@media (max-width: 768px) { .opp-insights-grid { grid-template-columns: 1fr; } }
+
+.insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.insight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.insight-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+/* ── Upload video modal ── */
+.upload-drop-zone {
+  border: 2px dashed var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+.upload-drop-zone:hover,
+.upload-drop-zone--active {
+  border-color: var(--red-primary);
+  background: var(--red-subtle);
+}
+
+/* ── Add opponent modal ── */
+.add-opp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+@media (max-width: 480px) { .add-opp-grid { grid-template-columns: 1fr; } }

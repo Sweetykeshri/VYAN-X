@@ -30,8 +30,6 @@ export const DAYS_OF_WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frid
 
 export const CLASS_TYPES = ['Beginner', 'Intermediate', 'Advanced', 'Elite', 'Kids', 'Adults', 'Competition Prep'];
 
-export const RECRUITMENT_PRIORITIES = ['High', 'Medium', 'Low'];
-
 export const SEQUENCE_TRIGGERS = [
   'New Enrollment', 'Trial Start', 'Payment Overdue', 'Lifecycle Lapsed',
   'Referral Made', 'Class Absence 3+', 'Belt Promotion',

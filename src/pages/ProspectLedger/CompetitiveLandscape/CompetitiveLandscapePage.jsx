@@ -35,9 +35,9 @@ const CompetitiveLandscapePage = () => (
     </div>
 
     <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:'var(--space-4)' }}>
-      <StatCard label="Opponents Observed" value={dummyOpponents.length} icon={<Eye size={18}/>} iconColor="blue" />
-      <StatCard label="Rival Academies Tracked" value={competitorData.length} icon={<Target size={18}/>} iconColor="red" />
-      <StatCard label="Recruitment Flags" value={dummyOpponents.filter(o=>o.flagStatus==='Recruitment Flag').length} icon={<Flag size={18}/>} iconColor="amber" />
+      <StatCard label="Opponents Observed"       value={dummyOpponents.length}                                            icon={<Eye size={18}/>}    iconColor="blue" />
+      <StatCard label="Rival Academies Tracked"  value={competitorData.length}                                            icon={<Target size={18}/>} iconColor="red" />
+      <StatCard label="Watch List"               value={dummyOpponents.filter(o=>o.flagStatus!=='None').length}           icon={<Flag size={18}/>}   iconColor="amber" />
     </div>
 
     <div style={{ display:'grid', gridTemplateColumns:'2fr 1fr', gap:'var(--space-4)' }}>
