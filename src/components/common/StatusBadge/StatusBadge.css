@@ -1,75 +1,43 @@
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: var(--text-xs);
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  white-space: nowrap;
-  letter-spacing: 0.02em;
-  border: 1px solid transparent;
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: var(--text-xs); font-weight: 600; padding: 3px 10px;
+  border-radius: var(--radius-full); white-space: nowrap;
+  letter-spacing: 0.02em; border: 1px solid transparent;
+}
+.badge__dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+.badge--active, .badge--paid, .badge--synced, .badge--valid,
+.badge--converted, .badge--issued, .badge--excellent {
+  background: var(--success-bg); color: var(--success); border-color: var(--success-border);
+}
+.badge--active .badge__dot, .badge--paid .badge__dot, .badge--valid .badge__dot { background: var(--success); }
+
+.badge--due, .badge--pending, .badge--processing, .badge--watch,
+.badge--syncing, .badge--fair, .badge--approved {
+  background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border);
+}
+.badge--due .badge__dot, .badge--pending .badge__dot { background: var(--warning); }
+
+/* Overdue/error/failed/lapsed — use olive instead of bright red */
+.badge--overdue, .badge--failed, .badge--error, .badge--expired,
+.badge--at-risk, .badge--lapsed, .badge--lost, .badge--damaged, .badge--critical {
+  background: var(--olive-subtle); color: var(--olive-dark); border-color: var(--olive-border);
+}
+.badge--overdue .badge__dot, .badge--error .badge__dot { background: var(--olive); }
+
+.badge--offline, .badge--inactive, .badge--cancelled, .badge--alumni,
+.badge--returned, .badge--none {
+  background: var(--bg-elevated); color: var(--text-secondary); border-color: var(--border-primary);
 }
 
-.badge__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
+.badge--trial, .badge--info, .badge--in-progress {
+  background: var(--info-bg); color: var(--info); border-color: var(--info-border);
 }
 
-/* Status variants */
-.badge--active,
-.badge--paid,
-.badge--synced,
-.badge--valid,
-.badge--converted,
-.badge--issued,
-.badge--excellent { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
-.badge--active .badge__dot,
-.badge--paid .badge__dot,
-.badge--valid .badge__dot { background: var(--success); }
-
-.badge--due,
-.badge--pending,
-.badge--processing,
-.badge--watch,
-.badge--syncing,
-.badge--fair,
-.badge--approved { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
-.badge--due .badge__dot,
-.badge--pending .badge__dot { background: var(--warning); }
-
-.badge--overdue,
-.badge--failed,
-.badge--error,
-.badge--expired,
-.badge--at-risk,
-.badge--lapsed,
-.badge--lost,
-.badge--damaged,
-.badge--critical { background: var(--error-bg); color: var(--red-primary); border-color: var(--error-border); }
-.badge--overdue .badge__dot,
-.badge--error .badge__dot { background: var(--red-primary); }
-
-.badge--offline,
-.badge--inactive,
-.badge--cancelled,
-.badge--alumni,
-.badge--returned,
-.badge--none { background: var(--bg-elevated); color: var(--text-secondary); border-color: var(--border-primary); }
-
-.badge--trial,
-.badge--info,
-.badge--in-progress { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
-
-.badge--expiring-soon,
-.badge--medium { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
-
-.badge--high { background: var(--error-bg); color: var(--red-primary); border-color: var(--error-border); }
-.badge--low  { background: var(--bg-elevated); color: var(--text-secondary); border-color: var(--border-primary); }
-
-.badge--good { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+.badge--expiring-soon, .badge--medium { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
+.badge--high   { background: var(--olive-subtle); color: var(--olive-dark); border-color: var(--olive-border); }
+.badge--low    { background: var(--bg-elevated); color: var(--text-secondary); border-color: var(--border-primary); }
+.badge--good   { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
 
 .badge--sm { font-size: 0.65rem; padding: 2px 7px; }
 .badge--lg { font-size: var(--text-sm); padding: 4px 14px; }

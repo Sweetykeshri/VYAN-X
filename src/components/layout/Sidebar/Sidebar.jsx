@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { navGroups } from './navConfig';
+import KrecdLogo from '../../../assets/krecd-logo.png';
 import './Sidebar.css';
 
 const Sidebar = ({ collapsed, onToggle, mobileOpen, onMobileClose }) => {
@@ -17,15 +18,14 @@ const Sidebar = ({ collapsed, onToggle, mobileOpen, onMobileClose }) => {
         ].filter(Boolean).join(' ')}
         aria-label="Main navigation"
       >
-        {/* Brand */}
+        {/* Brand — KRECD logo */}
         <div className="sidebar__brand">
-          <div className="sidebar__logo">VX</div>
-          <div className="sidebar__brand-text">
-            <div className="sidebar__brand-name">
-              <span>VYAN</span>-X
-            </div>
-            <div className="sidebar__brand-sub">Taekwondo AI</div>
-          </div>
+          <img
+            src={KrecdLogo}
+            alt="KRECD — Taekwondo AI"
+            className="sidebar__logo-img"
+            title="KRECD Taekwondo AI"
+          />
         </div>
 
         {/* Navigation */}
