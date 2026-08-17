@@ -12,41 +12,72 @@
 /* Brand */
 .sidebar__brand {
   display: flex; align-items: center; gap: 0.75rem;
-  padding: 1rem;
+  padding: 1rem 1.125rem;
   border-bottom: 1px solid rgba(124,123,42,0.14);
   flex-shrink: 0; min-height: var(--header-height); overflow: hidden;
 }
 
-/* KRECD logo image */
-.sidebar__logo-img {
-  height: 36px;
-  width: auto;
-  max-width: 120px;
-  object-fit: contain;
+/* Admin icon — olive-outlined rounded square */
+.sidebar__logo-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(160, 160, 48, 0.55);
+  background: rgba(124, 123, 42, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  display: block;
+  transition: background var(--transition-base);
+}
+.sidebar__brand:hover .sidebar__logo-icon {
+  background: rgba(124, 123, 42, 0.20);
 }
 
-/* Fallback text logo when image not available */
+/* Keep old .sidebar__logo for collapsed fallback */
 .sidebar__logo {
-  width: 36px; height: 36px;
-  background: #7C7B2A;
-  border-radius: var(--radius-md);
+  width: 42px; height: 42px;
+  background: rgba(124, 123, 42, 0.12);
+  border: 1.5px solid rgba(160, 160, 48, 0.55);
+  border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0; font-family: var(--font-display);
-  font-weight: 800; font-size: 1rem; color: #fff; letter-spacing: -0.02em;
+  font-weight: 800; font-size: 0.9rem; color: #A0A030; letter-spacing: 0;
 }
+
 .sidebar__brand-text {
   overflow: hidden; white-space: nowrap; flex: 1;
 }
+
+/* "KREED" white, "ADMIN" olive — bold, large, uppercase */
 .sidebar__brand-name {
-  font-family: var(--font-display); font-weight: 800;
-  font-size: var(--text-md); color: #FFFFFF; line-height: 1.1; letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #FFFFFF;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
-.sidebar__brand-name span { color: #A0A030; }
+.sidebar__brand-name span {
+  color: #A0A030;   /* olive — "ADMIN" */
+}
+
+/* Subtitle — muted, spaced, smaller */
 .sidebar__brand-sub {
-  font-size: 0.65rem; color: rgba(160,160,80,0.60);
-  font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 1px;
+  font-size: 0.6rem;
+  color: rgba(180, 180, 100, 0.55);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-top: 3px;
+}
+
+/* Collapsed state — hide text, keep icon */
+.sidebar--collapsed .sidebar__brand-text { display: none; }
+.sidebar--collapsed .sidebar__brand {
+  justify-content: center;
+  padding: 0.875rem 0.5rem;
 }
 
 /* Nav */

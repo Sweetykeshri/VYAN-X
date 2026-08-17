@@ -35,7 +35,6 @@ import AutoReassignmentPage from '../pages/Inventory/AutoReassignment/AutoReassi
 // Prospect Ledger
 import OpponentOverviewPage from '../pages/ProspectLedger/OpponentOverview/OpponentOverviewPage';
 import CompetitiveLandscapePage from '../pages/ProspectLedger/CompetitiveLandscape/CompetitiveLandscapePage';
-import OutreachPage from '../pages/ProspectLedger/Outreach/OutreachPage';
 
 // Marketing
 import SequencesPage from '../pages/Marketing/Sequences/SequencesPage';
@@ -85,7 +84,6 @@ const AdminRoutes = () => (
 
       <Route path="prospect-ledger/opponents" element={<OpponentOverviewPage />} />
       <Route path="prospect-ledger/landscape" element={<CompetitiveLandscapePage />} />
-      <Route path="prospect-ledger/outreach" element={<OutreachPage />} />
 
       <Route path="marketing/sequences" element={<SequencesPage />} />
       <Route path="marketing/prospect-outreach" element={<ProspectOutreachPage />} />

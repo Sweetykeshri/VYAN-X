@@ -1,7 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { navGroups } from './navConfig';
-import KrecdLogo from '../../../assets/krecd-logo.png';
 import './Sidebar.css';
 
 const Sidebar = ({ collapsed, onToggle, mobileOpen, onMobileClose }) => {
@@ -18,14 +17,30 @@ const Sidebar = ({ collapsed, onToggle, mobileOpen, onMobileClose }) => {
         ].filter(Boolean).join(' ')}
         aria-label="Main navigation"
       >
-        {/* Brand — KRECD logo */}
+        {/* Brand */}
         <div className="sidebar__brand">
-          <img
-            src={KrecdLogo}
-            alt="KRECD — Taekwondo AI"
-            className="sidebar__logo-img"
-            title="KRECD Taekwondo AI"
-          />
+          {/* Admin icon — olive-bordered rounded square with a grid/dashboard SVG */}
+          <div className="sidebar__logo-icon">
+            <svg
+              width="22" height="22" viewBox="0 0 24 24"
+              fill="none" stroke="#A0A030" strokeWidth="1.75"
+              strokeLinecap="round" strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              {/* Dashboard / admin panel grid icon */}
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+          </div>
+
+          <div className="sidebar__brand-text">
+            <div className="sidebar__brand-name">
+              KREED <span>ADMIN</span>
+            </div>
+            <div className="sidebar__brand-sub">TAEKWONDO DASHBOARD</div>
+          </div>
         </div>
 
         {/* Navigation */}

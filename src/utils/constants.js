@@ -35,6 +35,4 @@ export const SEQUENCE_TRIGGERS = [
   'Referral Made', 'Class Absence 3+', 'Belt Promotion',
 ];
 
-export const OUTREACH_CHANNELS = ['Email', 'SMS', 'App Notification', 'WhatsApp'];
-
 export const ITEMS_PER_PAGE = 10;

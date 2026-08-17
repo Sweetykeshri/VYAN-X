@@ -32,7 +32,6 @@ const PAGE_TITLES = {
   '/admin/inventory/auto-reassignment': 'Auto-Reassignment',
   '/admin/prospect-ledger/opponents': 'Opponent Overview',
   '/admin/prospect-ledger/landscape': 'Competitive Landscape',
-  '/admin/prospect-ledger/outreach': 'Prospect Outreach',
   '/admin/marketing/sequences': 'Marketing Sequences',
   '/admin/marketing/prospect-outreach': 'Prospect Outreach',
   '/admin/marketing/referrals': 'Referral Tracking',
