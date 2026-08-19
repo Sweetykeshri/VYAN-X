@@ -10,6 +10,10 @@ import StatusBadge from '../../../components/common/StatusBadge/StatusBadge';
 import Modal from '../../../components/common/Modal/Modal';
 import { SelectField } from '../../../components/forms/InputField/InputField';
 import { useToast } from '../../../components/common/Toast/Toast';
+import {
+  TkdKickIcon, TkdBeltIcon, TkdSparringIcon,
+  TkdMedalIcon, TkdAthleteIcon, TkdPoomsaeIcon, TkdTargetIcon
+} from '../../../components/common/TkdIcons/TkdIcons';
 import { skillHistory } from '../../../data/dummyAssessments';
 import { dummyAthletes } from '../../../data/dummyAthletes';
 import { formatDate } from '../../../utils/formatters';
@@ -76,7 +80,21 @@ const AI_STEPS = [
   { id: 'report',   label: 'Generating AI analysis report' },
 ];
 
-/* ── helpers ── */
+/* ── Taekwondo technique icon mapping ── */
+const TECHNIQUE_ICON = {
+  'Roundhouse Kick (Dollyeo Chagi)':       TkdKickIcon,
+  'Front Kick (Ap Chagi)':                 TkdKickIcon,
+  'Side Kick (Yeop Chagi)':                TkdKickIcon,
+  'Back Kick (Dwi Chagi)':                 TkdKickIcon,
+  'Axe Kick (Naeryeo Chagi)':              TkdKickIcon,
+  'Hook Kick (Huryeo Chagi)':              TkdKickIcon,
+  'Spinning Heel Kick (Dwi Huryeo Chagi)': TkdSparringIcon,
+  'Jump Front Kick (Twio Ap Chagi)':       TkdKickIcon,
+  'Poomsae — Taegeuk 1 Jang':             TkdPoomsaeIcon,
+  'Poomsae — Taegeuk 4 Jang':             TkdPoomsaeIcon,
+  'Sparring Sequence':                     TkdSparringIcon,
+};
+
 const scoreColor = (s) =>
   s >= 85 ? 'var(--success)' : s >= 70 ? 'var(--info)' : s >= 55 ? 'var(--warning)' : 'var(--red-primary)';
 
@@ -241,10 +259,10 @@ const SkillAssessmentPage = () => {
 
       {/* ── Summary stats ── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--space-4)', marginBottom: 'var(--space-6)' }}>
-        <StatCard label="Assessments"    value={history.length} icon={<Video size={18}/>}       iconColor="red" />
-        <StatCard label="Avg Score"       value={`${avgScore}/100`} icon={<Brain size={18}/>}   iconColor="blue" />
-        <StatCard label="Pending Review"  value={unreviewed}    icon={<AlertTriangle size={18}/>} iconColor="amber" alert={unreviewed > 0} />
-        <StatCard label="Input Methods"   value={INPUT_METHODS.length} icon={<Camera size={18}/>} iconColor="gray" />
+        <StatCard label="Assessments"    value={history.length}       icon={<TkdKickIcon size={18}/>}      iconColor="red" />
+        <StatCard label="Avg Score"      value={`${avgScore}/100`}    icon={<TkdMedalIcon size={18}/>}     iconColor="blue" />
+        <StatCard label="Pending Review" value={unreviewed}           icon={<TkdAthleteIcon size={18}/>}   iconColor="amber" alert={unreviewed > 0} />
+        <StatCard label="Techniques"     value={TECHNIQUES.length}    icon={<TkdPoomsaeIcon size={18}/>}   iconColor="gray" />
       </div>
 
       {/* ══════════════════════════════════════
@@ -488,8 +506,9 @@ const SkillAssessmentPage = () => {
                 <Td><AthleteCell name={r.athlete} sub={r.athleteId} /></Td>
                 <Td muted>{formatDate(r.date)}</Td>
                 <Td>
-                  <span style={{ fontSize: 'var(--text-xs)', fontWeight: 500, color: 'var(--text-primary)', maxWidth: 160, display: 'block', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {r.technique}
+                  <span style={{ fontSize: 'var(--text-xs)', fontWeight: 500, color: 'var(--text-primary)', maxWidth: 160, display: 'flex', alignItems: 'center', gap: 5, overflow: 'hidden' }}>
+                    {(() => { const TI = TECHNIQUE_ICON[r.technique]; return TI ? <TI size={13} color="var(--olive)" /> : null; })()}
+                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.technique}</span>
                   </span>
                 </Td>
                 <Td muted>{r.videoMethod}</Td>

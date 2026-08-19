@@ -1,38 +1,54 @@
+import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import './Card.css';
 
+/* ─── Card ─────────────────────────────────────────── */
 export const Card = ({
   children,
-  hoverable = false,
-  redBorder = false,
-  elevated = false,
-  compact = false,
-  flush = false,
-  className = '',
+  hoverable   = false,
+  redBorder   = false,
+  elevated    = false,
+  compact     = false,
+  flush       = false,
+  glass       = false,
+  featured    = false,
+  highlight   = false,
+  className   = '',
   ...rest
 }) => {
   const classes = [
     'card',
-    hoverable ? 'card--hoverable' : '',
-    redBorder ? 'card--red-border' : '',
-    elevated ? 'card--elevated' : '',
-    compact ? 'card--compact' : '',
-    flush ? 'card--flush' : '',
+    hoverable  ? 'card--hoverable' : '',
+    redBorder  ? 'card--accent'    : '',
+    elevated   ? 'card--elevated'  : '',
+    compact    ? 'card--compact'   : '',
+    flush      ? 'card--flush'     : '',
+    glass      ? 'card--glass'     : '',
+    featured   ? 'card--featured'  : '',
+    highlight  ? 'card--highlight' : '',
     className,
   ].filter(Boolean).join(' ');
 
   return <div className={classes} {...rest}>{children}</div>;
 };
 
+/* ─── CardHeader ────────────────────────────────────── */
 export const CardHeader = ({ title, subtitle, action, children }) => (
   <div className="card__header">
-    <div>
-      {title && <div className="card__title">{title}</div>}
+    <div className="card__header-left">
+      {title    && <div className="card__title">{title}</div>}
       {subtitle && <div className="card__subtitle">{subtitle}</div>}
       {children}
     </div>
-    {action && <div>{action}</div>}
+    {action && <div style={{ flexShrink: 0 }}>{action}</div>}
   </div>
 );
+
+/* ─── StatCard ───────────────────────────────────────── */
+const DELTA_ICONS = {
+  up:      <TrendingUp  size={11} />,
+  down:    <TrendingDown size={11} />,
+  neutral: <Minus        size={11} />,
+};
 
 export const StatCard = ({
   label,
@@ -40,8 +56,8 @@ export const StatCard = ({
   icon,
   iconColor = 'red',
   delta,
-  deltaDir = 'neutral',
-  alert = false,
+  deltaDir  = 'neutral',
+  alert     = false,
   accentBar = false,
 }) => (
   <div className={`stat-card ${alert ? 'stat-card--alert' : ''}`}>
@@ -52,7 +68,7 @@ export const StatCard = ({
         <div className="stat-card__label">{label}</div>
         {delta && (
           <div className={`stat-card__delta stat-card__delta--${deltaDir}`}>
-            {deltaDir === 'up' ? '↑' : deltaDir === 'down' ? '↓' : ''}
+            {DELTA_ICONS[deltaDir]}
             {delta}
           </div>
         )}

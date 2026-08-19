@@ -2,7 +2,7 @@ import {
   LayoutDashboard, GitBranch, Users, Settings, UserPlus, Kanban, BookUser,
   FileText, CreditCard, Bell, Calendar, Building2, UserCog, DollarSign,
   Cpu, ClipboardList, RefreshCw, Eye, BarChart3,
-  Layers, Megaphone, GitMerge, TrendingUp, PieChart, ShieldCheck, HeartPulse, Award,
+  Megaphone, GitMerge, TrendingUp, PieChart, ShieldCheck, HeartPulse, Award,
   Activity, Video
 } from 'lucide-react';
 
@@ -69,14 +69,12 @@ export const navGroups = [
   {
     label: 'Prospect Ledger',
     items: [
-      { label: 'Opponent Overview',    path: '/admin/prospect-ledger/opponents', icon: Eye },
-      { label: 'Competitive Landscape',path: '/admin/prospect-ledger/landscape', icon: BarChart3 },
+      { label: 'Opponent Overview', path: '/admin/prospect-ledger/opponents', icon: Eye },
     ],
   },
   {
     label: 'Marketing Automation',
     items: [
-      { label: 'Sequences', path: '/admin/marketing/sequences', icon: Layers },
       { label: 'Prospect Outreach', path: '/admin/marketing/prospect-outreach', icon: Megaphone },
       { label: 'Referral Tracking', path: '/admin/marketing/referrals', icon: GitMerge },
     ],

@@ -12,9 +12,9 @@ import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import './OpponentOverviewPage.css';
 
 /* ─── colour helpers ─────────────────────────────────────────── */
-const strengthColor = (p) => p >= 75 ? '#16A34A' : p >= 60 ? '#D97706' : '#E10600';
-const weaknessColor = (p) => p >= 50 ? '#E10600' : p >= 40 ? '#D97706' : '#16A34A';
-const successColor  = (r) => r >= 70 ? '#16A34A' : r >= 50 ? '#D97706' : '#E10600';
+const strengthColor = (p) => p >= 75 ? '#16A34A' : p >= 60 ? '#D97706' : '#7C7B2A';
+const weaknessColor = (p) => p >= 50 ? '#7C7B2A' : p >= 40 ? '#D97706' : '#16A34A';
+const successColor  = (r) => r >= 70 ? '#16A34A' : r >= 50 ? '#D97706' : '#7C7B2A';
 
 /* ─── PDF generator ──────────────────────────────────────────── */
 const generatePDF = async (opp, toast) => {
@@ -208,7 +208,7 @@ const generatePDF = async (opp, toast) => {
     sectionHeader('Weaknesses');
     opp.weaknesses.forEach(w => {
       const hex = weaknessColor(w.pct);
-      const c   = hex === '#E10600' ? [225, 6, 0] : hex === '#D97706' ? [217, 119, 6] : [22, 163, 74];
+      const c   = hex === '#7C7B2A' ? [225, 6, 0] : hex === '#D97706' ? [217, 119, 6] : [22, 163, 74];
       progressBar(w.name, w.pct, c);
     });
     y += 2;
@@ -685,10 +685,10 @@ const OpponentOverviewPage = () => {
         {[
           { icon: '📊', bg: '#2563EB20', label: 'Matches Analyzed',    value: opp.matchesObserved,     sub: 'Last 3 Months' },
           { icon: '📈', bg: '#16A34A20', label: 'Win Rate',            value: `${opp.winRate}%`,        sub: `${opp.wins} Wins / ${opp.totalMatches} Matches` },
-          { icon: '🎯', bg: '#E1060018', label: 'Total Points Scored', value: opp.totalPointsScored,   sub: `Avg. ${opp.avgPointsScored} / Match` },
+          { icon: '🎯', bg: 'rgba(124,123,42,0.10)', label: 'Total Points Scored', value: opp.totalPointsScored,   sub: `Avg. ${opp.avgPointsScored} / Match` },
           { icon: '🛡️', bg: '#D9770620', label: 'Total Points Conceded',value: opp.totalPointsConceded,sub: `Avg. ${opp.avgPointsConceded} / Match` },
           { icon: '🦵', bg: '#2563EB20', label: 'Dominant Stance',     value: opp.dominantStance,      sub: `${opp.dominantStancePct}% of matches` },
-          { icon: '⚡', bg: '#E1060018', label: 'Fight Style',         value: opp.fightStyle,          sub: 'High Attacking Intent' },
+          { icon: '⚡', bg: 'rgba(124,123,42,0.10)', label: 'Fight Style',         value: opp.fightStyle,          sub: 'High Attacking Intent' },
         ].map((s, i) => (
           <div key={i} className="stat-strip-card">
             <div className="stat-strip-card__icon" style={{ background: s.bg }}>{s.icon}</div>
@@ -724,7 +724,7 @@ const OpponentOverviewPage = () => {
 
         {/* Weaknesses */}
         <Card>
-          <CardHeader title={<span style={{ display:'flex', alignItems:'center', gap:6 }}><span style={{ color:'#E10600' }}>⚠️</span> Weaknesses</span>} />
+          <CardHeader title={<span style={{ display:'flex', alignItems:'center', gap:6 }}><span style={{ color:'#7C7B2A' }}>⚠️</span> Weaknesses</span>} />
           <div className="bar-list">
             {opp.weaknesses.map(w => (
               <div key={w.name} className="bar-item">
@@ -742,13 +742,13 @@ const OpponentOverviewPage = () => {
 
         {/* Attack Zone */}
         <Card>
-          <CardHeader title={<span style={{ display:'flex', alignItems:'center', gap:6 }}><Crosshair size={15} style={{ color:'#E10600' }} /> Attack Zone Distribution</span>} />
+          <CardHeader title={<span style={{ display:'flex', alignItems:'center', gap:6 }}><Crosshair size={15} style={{ color:'#7C7B2A' }} /> Attack Zone Distribution</span>} />
           <Donut zones={opp.attackZones} />
         </Card>
 
         {/* Techniques */}
         <Card>
-          <CardHeader title={<span style={{ display:'flex', alignItems:'center', gap:6 }}><Target size={15} style={{ color:'#E10600' }} /> Preferred Techniques</span>} />
+          <CardHeader title={<span style={{ display:'flex', alignItems:'center', gap:6 }}><Target size={15} style={{ color:'#7C7B2A' }} /> Preferred Techniques</span>} />
           <table className="techniques-table">
             <thead>
               <tr>
@@ -867,20 +867,20 @@ const OpponentOverviewPage = () => {
             </select>
           </div>
           <div className="perf-trend-legend">
-            <div className="perf-trend-legend__item"><div className="perf-trend-legend__dot" style={{ background:'#E10600' }} />Points Scored</div>
+            <div className="perf-trend-legend__item"><div className="perf-trend-legend__dot" style={{ background:'#7C7B2A' }} />Points Scored</div>
             <div className="perf-trend-legend__item"><div className="perf-trend-legend__dot" style={{ background:'#2563EB' }} />Points Conceded</div>
           </div>
           <ResponsiveContainer width="100%" height={160}>
             <AreaChart data={opp.performanceTrend} margin={{ top:5, right:5, left:-20, bottom:0 }}>
               <defs>
-                <linearGradient id="scored"   x1="0" y1="0" x2="0" y2="1"><stop offset="5%"  stopColor="#E10600" stopOpacity={0.25}/><stop offset="95%" stopColor="#E10600" stopOpacity={0}/></linearGradient>
+                <linearGradient id="scored"   x1="0" y1="0" x2="0" y2="1"><stop offset="5%"  stopColor="#7C7B2A" stopOpacity={0.25}/><stop offset="95%" stopColor="#7C7B2A" stopOpacity={0}/></linearGradient>
                 <linearGradient id="conceded" x1="0" y1="0" x2="0" y2="1"><stop offset="5%"  stopColor="#2563EB" stopOpacity={0.20}/><stop offset="95%" stopColor="#2563EB" stopOpacity={0}/></linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
               <XAxis dataKey="month"    tick={{ fill:'var(--text-muted)', fontSize:10 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fill:'var(--text-muted)', fontSize:10 }} axisLine={false} tickLine={false} />
               <Tooltip content={<TrendTooltip />} />
-              <Area type="monotone" dataKey="scored"   name="Scored"   stroke="#E10600" strokeWidth={2} fill="url(#scored)"   dot={{ fill:'#E10600', r:4 }} label={{ position:'top',    fill:'#E10600', fontSize:9, fontWeight:700 }} />
+              <Area type="monotone" dataKey="scored"   name="Scored"   stroke="#7C7B2A" strokeWidth={2} fill="url(#scored)"   dot={{ fill:'#7C7B2A', r:4 }} label={{ position:'top',    fill:'#7C7B2A', fontSize:9, fontWeight:700 }} />
               <Area type="monotone" dataKey="conceded" name="Conceded" stroke="#2563EB" strokeWidth={2} fill="url(#conceded)" dot={{ fill:'#2563EB', r:4 }} label={{ position:'bottom', fill:'#2563EB', fontSize:9, fontWeight:700 }} />
             </AreaChart>
           </ResponsiveContainer>
@@ -890,17 +890,17 @@ const OpponentOverviewPage = () => {
       {/* ── Insights + Recommendations ── */}
       <div className="opp-insights-grid">
         <Card redBorder>
-          <CardHeader title={<span style={{ display:'flex', alignItems:'center', gap:6 }}><span style={{ color:'#E10600' }}>⚠️</span> Key Insights</span>} />
+          <CardHeader title={<span style={{ display:'flex', alignItems:'center', gap:6 }}><span style={{ color:'#7C7B2A' }}>⚠️</span> Key Insights</span>} />
           <div className="insight-list">
             {opp.keyInsights.map((ins, i) => (
               <div key={i} className="insight-item">
-                <span className="insight-dot" style={{ background:'#E10600' }} />{ins}
+                <span className="insight-dot" style={{ background:'#7C7B2A' }} />{ins}
               </div>
             ))}
           </div>
         </Card>
         <Card>
-          <CardHeader title={<span style={{ display:'flex', alignItems:'center', gap:6 }}><Target size={14} style={{ color:'#E10600' }} /> Recommendation for Next Match</span>} />
+          <CardHeader title={<span style={{ display:'flex', alignItems:'center', gap:6 }}><Target size={14} style={{ color:'#7C7B2A' }} /> Recommendation for Next Match</span>} />
           <div className="insight-list">
             {opp.recommendations.map((rec, i) => (
               <div key={i} className="insight-item">

@@ -43,15 +43,15 @@ const RevenueDashboardPage = () => (
           <AreaChart data={monthlyRevenue} margin={{ top:5, right:10, left:0, bottom:0 }}>
             <defs>
               <linearGradient id="revGrad2" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#E10600" stopOpacity={0.25}/>
-                <stop offset="95%" stopColor="#E10600" stopOpacity={0}/>
+                <stop offset="5%" stopColor="#7C7B2A" stopOpacity={0.25}/>
+                <stop offset="95%" stopColor="#7C7B2A" stopOpacity={0}/>
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
             <XAxis dataKey="month" tick={{ fill:'var(--text-muted)', fontSize:11 }} axisLine={false} tickLine={false} />
             <YAxis tick={{ fill:'var(--text-muted)', fontSize:11 }} axisLine={false} tickLine={false} tickFormatter={v=>`$${(v/1000).toFixed(0)}k`} />
             <Tooltip content={<ChartTooltip />} />
-            <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#E10600" strokeWidth={2.5} fill="url(#revGrad2)" />
+            <Area type="monotone" dataKey="revenue" name="Revenue" stroke="#7C7B2A" strokeWidth={2.5} fill="url(#revGrad2)" />
             <Area type="monotone" dataKey="target" name="Target" stroke="var(--border-highlight)" strokeWidth={1.5} fill="none" strokeDasharray="4 4" />
           </AreaChart>
         </ResponsiveContainer>
@@ -70,7 +70,7 @@ const RevenueDashboardPage = () => (
                   <span style={{ fontSize:'var(--text-xs)', fontWeight:700, color:'var(--text-primary)' }}>{formatCurrency(b.revenue)}</span>
                 </div>
                 <div style={{ height:5, background:'var(--bg-elevated)', borderRadius:'var(--radius-full)', overflow:'hidden', border:'1px solid var(--border-subtle)' }}>
-                  <div style={{ height:'100%', width:`${pct}%`, background: i===0?'#E10600':'var(--info)', borderRadius:'var(--radius-full)' }} />
+                  <div style={{ height:'100%', width:`${pct}%`, background: i===0?'#7C7B2A':'var(--info)', borderRadius:'var(--radius-full)' }} />
                 </div>
               </div>
             );
@@ -87,7 +87,7 @@ const RevenueDashboardPage = () => (
           <XAxis dataKey="month" tick={{ fill:'var(--text-muted)', fontSize:11 }} axisLine={false} tickLine={false} />
           <YAxis tick={{ fill:'var(--text-muted)', fontSize:11 }} axisLine={false} tickLine={false} tickFormatter={v=>`$${(v/1000).toFixed(0)}k`} />
           <Tooltip content={<ChartTooltip />} />
-          <Bar dataKey="revenue" name="Revenue" fill="#E10600" radius={[3,3,0,0]} />
+          <Bar dataKey="revenue" name="Revenue" fill="#7C7B2A" radius={[3,3,0,0]} />
         </BarChart>
       </ResponsiveContainer>
     </Card>

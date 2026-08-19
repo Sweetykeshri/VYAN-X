@@ -7,8 +7,16 @@ import Modal from '../../../components/common/Modal/Modal';
 import { TextareaField, SelectField } from '../../../components/forms/InputField/InputField';
 import { useToast } from '../../../components/common/Toast/Toast';
 import { dummyProspectLeads } from '../../../data/dummyMarketing';
-import { dummySequences } from '../../../data/dummyMarketing';
 import { formatDate } from '../../../utils/formatters';
+
+/* Static sequence options — Sequences page removed; kept here for the outreach contact modal */
+const ACTIVE_SEQUENCES = [
+  { value: 'Onboarding Drip',            label: 'Onboarding Drip' },
+  { value: 'Trial-to-Paid Nudge',        label: 'Trial-to-Paid Nudge' },
+  { value: 'Referral Trigger',           label: 'Referral Trigger' },
+  { value: 'Lapsed Athlete Follow-up',   label: 'Lapsed Athlete Follow-up' },
+  { value: 'Belt Promotion Celebration', label: 'Belt Promotion Celebration' },
+];
 
 const ProspectOutreachPage = () => {
   const toast = useToast();
@@ -86,7 +94,7 @@ const ProspectOutreachPage = () => {
               label="Assign to Sequence (optional)"
               name="sequence"
               placeholder="No sequence — manual outreach"
-              options={dummySequences.filter(s => s.status === 'Active').map(s => ({ value: s.name, label: s.name }))}
+              options={ACTIVE_SEQUENCES}
               value={contactForm.sequence}
               onChange={e => setContactForm(p => ({ ...p, sequence: e.target.value }))}
             />

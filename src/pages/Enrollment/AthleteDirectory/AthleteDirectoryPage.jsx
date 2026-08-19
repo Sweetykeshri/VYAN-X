@@ -8,11 +8,36 @@ import Pagination from '../../../components/common/Pagination/Pagination';
 import Modal from '../../../components/common/Modal/Modal';
 import { InputField, SelectField, TextareaField, FormRow } from '../../../components/forms/InputField/InputField';
 import { useToast } from '../../../components/common/Toast/Toast';
+import { TkdBeltIcon, TkdAthleteIcon, TkdKickIcon } from '../../../components/common/TkdIcons/TkdIcons';
 import { dummyAthletes } from '../../../data/dummyAthletes';
 import { LIFECYCLE_STAGES, BRANCHES, BELT_RANKS, ITEMS_PER_PAGE } from '../../../utils/constants';
 import { filterBySearch, paginateData, getTotalPages, sortBy } from '../../../utils/helpers';
 import { formatDate, getInitials } from '../../../utils/formatters';
 import './AthleteDirectoryPage.css';
+
+/* Belt colour mapping — visual belt colour dots */
+const BELT_COLORS = {
+  'White':           '#F5F5F5',
+  'Yellow':          '#EAB308',
+  'Orange':          '#F97316',
+  'Green':           '#16A34A',
+  'Blue':            '#2563EB',
+  'Brown':           '#92400E',
+  'Red':             '#DC2626',
+  'Black (1st Dan)': '#1C1C1C',
+  'Black (2nd Dan)': '#1C1C1C',
+  'Black (3rd Dan)': '#1C1C1C',
+};
+
+const BeltDot = ({ belt }) => {
+  const color = BELT_COLORS[belt] || '#9A9A70';
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+      <span style={{ width: 10, height: 10, borderRadius: 2, background: color, flexShrink: 0, border: '1px solid rgba(0,0,0,0.12)', display: 'inline-block' }} />
+      <span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)' }}>{belt}</span>
+    </span>
+  );
+};
 
 const AthleteDirectoryPage = () => {
   const toast = useToast();
@@ -100,7 +125,7 @@ const AthleteDirectoryPage = () => {
                 <Td><AthleteCell name={a.name} sub={a.email} /></Td>
                 <Td muted>{a.id}</Td>
                 <Td muted>{a.branch}</Td>
-                <Td><span style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--text-primary)' }}>{a.belt}</span></Td>
+                <Td><BeltDot belt={a.belt} /></Td>
                 <Td><StatusBadge status={a.membership} /></Td>
                 <Td><StatusBadge status={a.lifecycle} showDot /></Td>
                 <Td><StatusBadge status={a.appStatus} /></Td>
@@ -123,7 +148,13 @@ const AthleteDirectoryPage = () => {
           footer={<><Button variant="secondary" onClick={() => setViewAthlete(null)}>Close</Button><Button onClick={() => { openEdit(viewAthlete); setViewAthlete(null); }}>Edit Profile</Button></>}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)', padding: 'var(--space-4)', background: 'var(--bg-elevated)', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-primary)' }}>
-              <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--red-subtle)', border: '2px solid var(--red-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 'var(--text-lg)', color: 'var(--red-primary)' }}>{getInitials(viewAthlete.name)}</div>
+              <div style={{ position: 'relative' }}>
+                <div style={{ width: 56, height: 56, borderRadius: '50%', background: 'var(--olive-subtle)', border: '2px solid var(--olive-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: 'var(--text-lg)', color: 'var(--olive)' }}>{getInitials(viewAthlete.name)}</div>
+                {/* TKD belt rank badge */}
+                <div style={{ position: 'absolute', bottom: -4, right: -4, width: 22, height: 22, borderRadius: '50%', background: BELT_COLORS[viewAthlete.belt] || '#9A9A70', border: '2px solid #fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <TkdBeltIcon size={11} color={viewAthlete.belt?.includes('Black') ? '#fff' : 'rgba(0,0,0,0.5)'} />
+                </div>
+              </div>
               <div>
                 <div style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-xl)', fontWeight: 700 }}>{viewAthlete.name}</div>
                 <div style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-sm)' }}>{viewAthlete.id} · {viewAthlete.branch}</div>

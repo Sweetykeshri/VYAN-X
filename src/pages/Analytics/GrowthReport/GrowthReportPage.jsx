@@ -65,7 +65,7 @@ const GrowthReportPage = () => {
               <XAxis dataKey="month" tick={{ fill: 'var(--text-muted)', fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 11 }} axisLine={false} tickLine={false} />
               <Tooltip content={<ChartTooltip />} />
-              <Bar dataKey="new"    name="New"    fill="#E10600"             radius={[3, 3, 0, 0]} />
+              <Bar dataKey="new"    name="New"    fill="#7C7B2A"             radius={[3, 3, 0, 0]} />
               <Bar dataKey="lapsed" name="Lapsed" fill="var(--text-muted)"  radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -79,7 +79,7 @@ const GrowthReportPage = () => {
               <XAxis dataKey="month" tick={{ fill: 'var(--text-muted)', fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 11 }} axisLine={false} tickLine={false} />
               <Tooltip content={<ChartTooltip />} />
-              <Line type="monotone" dataKey="net" name="Net Growth" stroke="#E10600" strokeWidth={2.5} dot={{ fill: '#E10600', r: 4 }} />
+              <Line type="monotone" dataKey="net" name="Net Growth" stroke="#7C7B2A" strokeWidth={2.5} dot={{ fill: '#7C7B2A', r: 4 }} />
             </LineChart>
           </ResponsiveContainer>
         </Card>

@@ -46,7 +46,7 @@ export const dummyOpponents = [
     ],
 
     attackZones: [
-      { zone: 'Head',  pct: 42, color: '#E10600' },
+      { zone: 'Head',  pct: 42, color: '#7C7B2A' },
       { zone: 'Body',  pct: 28, color: '#16A34A' },
       { zone: 'Chest', pct: 18, color: '#2563EB' },
       { zone: 'Legs',  pct: 12, color: '#D97706' },

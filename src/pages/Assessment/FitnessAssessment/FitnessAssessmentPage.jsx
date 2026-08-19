@@ -2,8 +2,12 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Play, Square, Wifi, WifiOff, AlertCircle, Battery, RefreshCw,
   Activity, Zap, TrendingUp, Heart, CheckCircle, AlertTriangle,
-  ChevronRight, RotateCcw, Award, Timer, Dumbbell, Footprints, Wind
+  ChevronRight, RotateCcw, Award, Wind
 } from 'lucide-react';
+import {
+  TkdKickIcon, TkdAthleteIcon, TkdBeltIcon,
+  TkdSpeedIcon, TkdSparringIcon, TkdMedalIcon
+} from '../../../components/common/TkdIcons/TkdIcons';
 import { Card, CardHeader, StatCard } from '../../../components/common/Card/Card';
 import { Table, Th, Td, TableEmpty, AthleteCell } from '../../../components/common/Table/Table';
 import Button from '../../../components/common/Button/Button';
@@ -53,7 +57,7 @@ const TEST_STEPS = [
     id:       'endurance',
     label:    'Endurance Run',
     duration: 60,
-    icon:     Footprints,
+    icon:     TkdSparringIcon,
     color:    'var(--success)',
     metrics:  ['hr', 'kicks'],
     desc:     'Maintain continuous pad work. Focus on sustained output and breathing rhythm.',
@@ -66,7 +70,7 @@ const TEST_STEPS = [
     id:       'power',
     label:    'Power Burst',
     duration: 45,
-    icon:     Dumbbell,
+    icon:     TkdKickIcon,
     color:    'var(--red-primary)',
     metrics:  ['hr', 'kicks', 'power'],
     desc:     'Maximum effort kicks for 45 seconds. Push to peak power output.',
@@ -79,7 +83,7 @@ const TEST_STEPS = [
     id:       'reaction',
     label:    'Reaction Test',
     duration: 40,
-    icon:     Zap,
+    icon:     TkdSpeedIcon,
     color:    'var(--warning)',
     metrics:  ['hr', 'kicks', 'reaction'],
     desc:     'Respond to light pad signals as fast as possible. Measures neural response speed.',
@@ -383,10 +387,10 @@ const FitnessAssessmentPage = () => {
 
       {/* ── Summary stats ── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--space-4)', marginBottom: 'var(--space-6)' }}>
-        <StatCard label="Synced Devices"  value={`${syncedCount}/${devices.length}`} icon={<Wifi size={18}/>}       iconColor="green" />
-        <StatCard label="Tests Recorded"  value={history.length}                     icon={<Activity size={18}/>}   iconColor="blue" />
-        <StatCard label="Avg Score"        value={`${avgScore}/100`}                 icon={<TrendingUp size={18}/>} iconColor="red" />
-        <StatCard label="Top Performer"    value={topPerformer?.split(' ')[0] || '—'}icon={<Zap size={18}/>}        iconColor="amber" />
+        <StatCard label="Synced Devices"  value={`${syncedCount}/${devices.length}`} icon={<Wifi size={18}/>}                    iconColor="green" />
+        <StatCard label="Tests Recorded"  value={history.length}                     icon={<TkdKickIcon size={18}/>}             iconColor="red" />
+        <StatCard label="Avg Score"       value={`${avgScore}/100`}                  icon={<TkdMedalIcon size={18}/>}            iconColor="blue" />
+        <StatCard label="Top Performer"   value={topPerformer?.split(' ')[0] || '—'} icon={<TkdAthleteIcon size={18}/>}         iconColor="amber" />
       </div>
 
       {/* ══════════════════════════════════════════════════════════════

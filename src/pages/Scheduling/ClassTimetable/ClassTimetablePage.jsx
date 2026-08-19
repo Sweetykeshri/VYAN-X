@@ -10,8 +10,8 @@ import { DAYS_OF_WEEK, BRANCHES, CLASS_TYPES } from '../../../utils/constants';
 import './ClassTimetablePage.css';
 
 const TYPE_COLORS = {
-  Beginner: '#2563EB', Intermediate: '#D97706', Advanced: '#E10600',
-  Elite: '#9B0000', Kids: '#16A34A', Adults: '#7C3AED', 'Competition Prep': '#0891B2',
+  Beginner: '#2563EB', Intermediate: '#D97706', Advanced: '#7C7B2A',
+  Elite: '#5A5A1E', Kids: '#16A34A', Adults: '#7C3AED', 'Competition Prep': '#0891B2',
 };
 
 const COACHES = ['Master Kim', 'Coach Park', 'Coach Lee', 'Coach Nguyen'];
@@ -141,7 +141,7 @@ const ClassTimetablePage = () => {
                     <div
                       key={c.id}
                       className="timetable-class"
-                      style={{ '--class-color': TYPE_COLORS[c.type] || '#E10600', cursor: 'pointer' }}
+                      style={{ '--class-color': TYPE_COLORS[c.type] || '#7C7B2A', cursor: 'pointer' }}
                       onClick={() => setViewClass(c)}
                       title={`${c.name} — click to view details`}
                     >

@@ -31,8 +31,6 @@ const PAGE_TITLES = {
   '/admin/inventory/assignments': 'Assignment Log',
   '/admin/inventory/auto-reassignment': 'Auto-Reassignment',
   '/admin/prospect-ledger/opponents': 'Opponent Overview',
-  '/admin/prospect-ledger/landscape': 'Competitive Landscape',
-  '/admin/marketing/sequences': 'Marketing Sequences',
   '/admin/marketing/prospect-outreach': 'Prospect Outreach',
   '/admin/marketing/referrals': 'Referral Tracking',
   '/admin/analytics/revenue': 'Revenue Dashboard',
@@ -128,7 +126,7 @@ const Header = ({ sidebarCollapsed, onMobileMenuOpen }) => {
                 <span className="notif-dropdown__title">Notifications</span>
                 <button
                   onClick={markAllRead}
-                  style={{ fontSize: 'var(--text-xs)', color: 'var(--red-primary)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}
+                  style={{ fontSize: 'var(--text-xs)', color: 'var(--olive)', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 600 }}
                 >
                   Mark all read
                 </button>
@@ -142,7 +140,7 @@ const Header = ({ sidebarCollapsed, onMobileMenuOpen }) => {
                 >
                   <span
                     className="notif-item__dot"
-                    style={{ background: readNotifs.has(n.id) ? 'var(--border-highlight)' : 'var(--red-primary)' }}
+                    style={{ background: readNotifs.has(n.id) ? 'var(--border-highlight)' : 'var(--olive)' }}
                     aria-hidden="true"
                   />
                   <div>

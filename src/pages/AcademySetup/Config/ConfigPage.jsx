@@ -23,7 +23,7 @@ const ConfigPage = () => {
   const [branding, setBranding] = useState({
     name: 'VYAN-X Taekwondo AI',
     tagline: 'AI-Powered Performance & Development',
-    primaryColor: '#E10600',
+    primaryColor: '#7C7B2A',
     website: 'https://vyanx.com',
     logoName: '',
   });

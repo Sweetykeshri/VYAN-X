@@ -34,10 +34,8 @@ import AutoReassignmentPage from '../pages/Inventory/AutoReassignment/AutoReassi
 
 // Prospect Ledger
 import OpponentOverviewPage from '../pages/ProspectLedger/OpponentOverview/OpponentOverviewPage';
-import CompetitiveLandscapePage from '../pages/ProspectLedger/CompetitiveLandscape/CompetitiveLandscapePage';
 
 // Marketing
-import SequencesPage from '../pages/Marketing/Sequences/SequencesPage';
 import ProspectOutreachPage from '../pages/Marketing/ProspectOutreach/ProspectOutreachPage';
 import ReferralTrackingPage from '../pages/Marketing/ReferralTracking/ReferralTrackingPage';
 
@@ -83,9 +81,7 @@ const AdminRoutes = () => (
       <Route path="inventory/auto-reassignment" element={<AutoReassignmentPage />} />
 
       <Route path="prospect-ledger/opponents" element={<OpponentOverviewPage />} />
-      <Route path="prospect-ledger/landscape" element={<CompetitiveLandscapePage />} />
 
-      <Route path="marketing/sequences" element={<SequencesPage />} />
       <Route path="marketing/prospect-outreach" element={<ProspectOutreachPage />} />
       <Route path="marketing/referrals" element={<ReferralTrackingPage />} />
 

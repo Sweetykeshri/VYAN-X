@@ -1,71 +1,79 @@
 :root {
-  /* ═══════════════════════════════════════════════
-     BACKGROUNDS — Warm white / light olive surface
-     ═══════════════════════════════════════════════ */
-  --bg-primary:    #F5F4EE;   /* warm off-white page background         */
-  --bg-secondary:  #FFFFFF;   /* card / panel surfaces                  */
-  --bg-sidebar:    #141410;   /* dark olive-tinted sidebar               */
-  --bg-card:       #FFFFFF;   /* card background                        */
-  --bg-card-hover: #F9F8F2;   /* card hover                             */
-  --bg-elevated:   #EEEDE4;   /* elevated elements, table heads, inputs */
-  --bg-input:      #F0EFE6;   /* form inputs                            */
-  --bg-overlay:    rgba(0, 0, 0, 0.45);
+  /* ════════════════════════════════════════
+     BACKGROUNDS — pure white theme
+     ════════════════════════════════════════ */
+  --bg-primary:    #FFFFFF;   /* page background — pure white              */
+  --bg-secondary:  #FFFFFF;   /* card / panel surfaces                     */
+  --bg-sidebar:    #141410;   /* sidebar stays dark                        */
+  --bg-card:       #FFFFFF;   /* card background                           */
+  --bg-card-hover: #F7F7F5;   /* card hover — very faint warm lift         */
+  --bg-elevated:   #F5F5F2;   /* table headers, inputs, elevated elements  */
+  --bg-input:      #F8F8F6;   /* form inputs                               */
+  --bg-overlay:    rgba(0,0,0,0.45);
 
-  /* ═══════════════════════════════════════════════
-     OLIVE ACCENT — replaces all red completely
-     ═══════════════════════════════════════════════ */
-  --red-primary:  #7C7B2A;              /* primary olive (logo colour)  */
-  --red-dark:     #5A5A1E;              /* darker olive                 */
-  --red-deeper:   #3E3E14;              /* deepest olive                */
+  /* ════════════════════════════════════════
+     OLIVE ACCENT — brand colour system
+     ════════════════════════════════════════ */
+  --red-primary:  #7C7B2A;
+  --red-dark:     #5A5A1E;
+  --red-deeper:   #3E3E14;
   --red-glow:     rgba(124,123,42,0.15);
   --red-border:   rgba(124,123,42,0.30);
   --red-subtle:   rgba(124,123,42,0.10);
 
-  /* Named olive aliases (used directly in new code) */
-  --olive:        #7C7B2A;
-  --olive-dark:   #5A5A1E;
-  --olive-light:  #A0A030;
-  --olive-subtle: rgba(124,123,42,0.10);
-  --olive-hover:  rgba(124,123,42,0.16);
-  --olive-border: rgba(124,123,42,0.30);
-  --olive-glow:   rgba(124,123,42,0.20);
+  --olive:           #7C7B2A;
+  --olive-medium:    #8F8E30;
+  --olive-dark:      #5A5A1E;
+  --olive-light:     #A0A030;
+  --olive-lighter:   #B8B84A;
+  --olive-subtle:    rgba(124,123,42,0.10);
+  --olive-hover:     rgba(124,123,42,0.16);
+  --olive-border:    rgba(124,123,42,0.30);
+  --olive-glow:      rgba(124,123,42,0.22);
+  --olive-glow-lg:   rgba(124,123,42,0.30);
 
-  /* ═══════════════════════════════════════════════
-     TEXT — dark olive-tinted (on light background)
-     ═══════════════════════════════════════════════ */
-  --text-primary:   #1A1A14;   /* near-black with olive warmth           */
-  --text-secondary: #6B6B50;   /* warm medium grey                       */
-  --text-muted:     #9A9A70;   /* muted olive-grey                       */
+  /* Gradient — used on premium accent bars, featured stat cards */
+  --gradient-olive:    linear-gradient(135deg, #7C7B2A 0%, #A0A030 100%);
+  --gradient-olive-h:  linear-gradient(90deg,  #7C7B2A 0%, #A0A030 100%);
+
+  /* ════════════════════════════════════════
+     TEXT
+     ════════════════════════════════════════ */
+  --text-primary:   #1A1A14;
+  --text-secondary: #6B6B50;
+  --text-muted:     #9A9A70;
   --text-disabled:  #C8C7A8;
+  --text-on-olive:  #FFFFFF;
 
-  /* ═══════════════════════════════════════════════
-     BORDERS — warm light tones
-     ═══════════════════════════════════════════════ */
-  --border-primary:   #E0DFCE;
-  --border-subtle:    #EDECD8;
-  --border-highlight: #C8C7A8;
+  /* ════════════════════════════════════════
+     BORDERS — neutral on white
+     ════════════════════════════════════════ */
+  --border-primary:   #E8E8E8;
+  --border-subtle:    #F0F0EE;
+  --border-highlight: #D0D0C8;
 
-  /* ═══════════════════════════════════════════════
-     STATUS COLORS — unchanged
-     ═══════════════════════════════════════════════ */
+  /* ════════════════════════════════════════
+     STATUS COLOURS
+     ════════════════════════════════════════ */
   --success:        #16A34A;
-  --success-bg:     rgba(22, 163, 74, 0.10);
-  --success-border: rgba(22, 163, 74, 0.25);
+  --success-bg:     rgba(22,163,74,0.10);
+  --success-border: rgba(22,163,74,0.25);
   --warning:        #D97706;
-  --warning-bg:     rgba(217, 119, 6, 0.10);
-  --warning-border: rgba(217, 119, 6, 0.25);
-  --error:          #DC2626;                  /* pure red kept ONLY for errors */
-  --error-bg:       rgba(220, 38, 38, 0.10);
-  --error-border:   rgba(220, 38, 38, 0.25);
+  --warning-bg:     rgba(217,119,6,0.10);
+  --warning-border: rgba(217,119,6,0.25);
+  --error:          #DC2626;
+  --error-bg:       rgba(220,38,38,0.10);
+  --error-border:   rgba(220,38,38,0.25);
   --info:           #2563EB;
-  --info-bg:        rgba(37, 99, 235, 0.10);
-  --info-border:    rgba(37, 99, 235, 0.25);
+  --info-bg:        rgba(37,99,235,0.10);
+  --info-border:    rgba(37,99,235,0.25);
 
-  /* ═══════════════════════════════════════════════
+  /* ════════════════════════════════════════
      TYPOGRAPHY
-     ═══════════════════════════════════════════════ */
+     ════════════════════════════════════════ */
   --font-primary:  'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display:  'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:     'JetBrains Mono', 'Fira Code', monospace;
 
   --text-xs:   0.75rem;
   --text-sm:   0.8125rem;
@@ -75,10 +83,11 @@
   --text-xl:   1.25rem;
   --text-2xl:  1.5rem;
   --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
 
-  /* ═══════════════════════════════════════════════
+  /* ════════════════════════════════════════
      SPACING
-     ═══════════════════════════════════════════════ */
+     ════════════════════════════════════════ */
   --space-1:  0.25rem;
   --space-2:  0.5rem;
   --space-3:  0.75rem;
@@ -90,31 +99,37 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  /* ═══════════════════════════════════════════════
-     RADIUS
-     ═══════════════════════════════════════════════ */
+  /* ════════════════════════════════════════
+     RADII
+     ════════════════════════════════════════ */
   --radius-sm:   4px;
   --radius-md:   8px;
   --radius-lg:   12px;
   --radius-xl:   16px;
+  --radius-2xl:  20px;
   --radius-full: 9999px;
 
-  /* ═══════════════════════════════════════════════
-     SHADOWS — lighter for white surfaces
-     ═══════════════════════════════════════════════ */
-  --shadow-sm:  0 1px 3px  rgba(0,0,0,0.08);
-  --shadow-md:  0 4px 12px rgba(0,0,0,0.10);
-  --shadow-lg:  0 8px 24px rgba(0,0,0,0.14);
-  --shadow-red: 0 0 20px rgba(124,123,42,0.18);   /* now shadow-olive */
+  /* ════════════════════════════════════════
+     SHADOWS — layered depth system
+     ════════════════════════════════════════ */
+  --shadow-xs:    0 1px 2px  rgba(0,0,0,0.05);
+  --shadow-sm:    0 1px 3px  rgba(0,0,0,0.08);
+  --shadow-md:    0 4px 12px rgba(0,0,0,0.10);
+  --shadow-lg:    0 8px 24px rgba(0,0,0,0.14);
+  --shadow-xl:    0 16px 48px rgba(0,0,0,0.16);
+  --shadow-olive: 0 4px 16px rgba(124,123,42,0.22);
+  --shadow-olive-lg: 0 8px 32px rgba(124,123,42,0.28);
+  --shadow-red:   0 0 20px rgba(124,123,42,0.18);
 
-  /* ═══════════════════════════════════════════════
-     LAYOUT
-     ═══════════════════════════════════════════════ */
+  /* ════════════════════════════════════════
+     LAYOUT & MOTION
+     ════════════════════════════════════════ */
   --transition-fast: 150ms ease;
   --transition-base: 200ms ease;
   --transition-slow: 300ms ease;
+  --transition-spring: 300ms cubic-bezier(0.34,1.56,0.64,1);
 
-  --sidebar-width:    260px;
+  --sidebar-width:     300px;
   --sidebar-collapsed: 68px;
   --header-height:     64px;
 }

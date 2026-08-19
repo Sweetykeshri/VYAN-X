@@ -37,7 +37,7 @@ const CompetitiveReportPage = () => (
             <XAxis type="number" tick={{ fill:'var(--text-muted)', fontSize:11 }} axisLine={false} tickLine={false} />
             <YAxis type="category" dataKey="academy" tick={{ fill:'var(--text-secondary)', fontSize:10 }} axisLine={false} tickLine={false} width={120} />
             <Tooltip content={<ChartTooltip />} />
-            <Bar dataKey="observations" fill="#E10600" radius={[0,3,3,0]} />
+            <Bar dataKey="observations" fill="#7C7B2A" radius={[0,3,3,0]} />
           </BarChart>
         </ResponsiveContainer>
       </Card>
